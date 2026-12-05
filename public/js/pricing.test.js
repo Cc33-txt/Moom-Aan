@@ -1,0 +1,24 @@
+check('รวมต่อเล่ม200 * 2', calcLineTotal(200, 2), 400);
+check('ส่วนลดของ 950', calcDiscount(950), 95);
+check('สุทธิของ 950', calcNetTotal(950), 855);
+check('รวมต่อเล่ม250 * 2', calcLineTotal(250, 2), 500);
+check('ส่วนลดของ 900', calcDiscount(900), 90);
+check('สุทธิของ 805', calcNetTotal(805), 725);
+check('รวมต่อเล่ม300 * 1', calcLineTotal(300, 1), 300);
+check('ส่วนลดของ 1000', calcDiscount(1000), 100);
+check('สุทธิของ 0', calcNetTotal(0), 0);
+check('รวมต่อเล่ม350 * 2', calcLineTotal(350, 2), 700);
+check('สุทธิของ 799', calcNetTotal(799), 799);
+check('800 บาท', formatBaht(800), '800 บาท');
+check('รวม 3 แถวของตะกร้า', calcSubtotal([300, 400, 250]), 950);
+check('ตะกร้าว่าง', calcSubtotal([]), 0);
+check('แถวเดียว', calcSubtotal([500]), 500);
+check('ไม่ใช่อาร์เรย์', calcSubtotal(undefined), 0);
+check('ตะกร้าจริงตั้งแต่ต้นจนจบ', calcNetTotal(calcSubtotal([300, 400, 250])), 855);
+check('รวมต่อเล่ม200 * -5', calcLineTotal(200, -5), 0);
+check('รวมต่อเล่ม200 * 1.5', calcLineTotal(200, 1.5), 0);
+check('รวมต่อเล่ม200 * 0', calcLineTotal(200, 0), 0);
+check('จำนวนเป็นข้อความ "2" → 0', calcLineTotal(200, '2'), 0);
+check('ส่วนลดของ 800 พอดี', calcDiscount(800), 80);
+check('จุลภาคหลักพัน', formatBaht(1350), '1,350 บาท');
+checkEqual('ค้น ใจดี', ids(searchBooks(allBooks, 'ใจดี')), [1, 4])

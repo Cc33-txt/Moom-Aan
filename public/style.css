@@ -1,0 +1,272 @@
+/* ===== ตัวแปรของร้าน ===== */
+:root {
+  --color-bg: #141a26;
+  --color-surface: #1c2333;
+  --color-card: #272f44;
+  --color-text: #efe9da;
+  --color-text-muted: #aea997;
+  --color-accent: #3fd1c4;
+  /*ขอบซ้าย-ขวาของ .container และระยะบน-ล่างของ main*/
+  --page-padding: 24px;
+  /*ระยะระหว่างของที่เรียงกัน: เมนู การ์ด ช่องค้นหากับรายการ*/
+  --gap: 24px;
+}
+
+/* ===== พื้นฐานและของใช้ร่วมกัน ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: var(--page-padding);
+  padding-right: var(--page-padding);
+}
+
+a {
+  text-decoration-line: none;
+  color: var(--color-text);
+}
+
+a:hover {
+  text-decoration-line: underline;
+}
+
+button {
+  background-color: var(--color-text);
+  border: none;
+  color: var(--color-card);
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+
+button:hover {
+  background-color: var(--color-accent);
+}
+
+.book-price {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.book-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 7;
+  object-fit: cover;
+}
+
+.form-input {
+  font: inherit;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-text-muted);
+  border-radius: 12px;
+  padding: 6px;
+  color: var(--color-text);
+}
+
+.form-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ===== หัวเว็บและเมนู (ทุกหน้า) ===== */
+header {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  background-color: var(--color-surface);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: var(--gap);
+  display: flex;
+}
+
+nav a[aria-current="page"] {
+  color: var(--color-accent);
+}
+
+/* ===== เนื้อหาหลัก (ทุกหน้า) ===== */
+main {
+  padding-top: var(--page-padding);
+  padding-bottom: var(--page-padding);
+}
+
+/* ===== ท้ายเว็บ (ทุกหน้า) ===== */
+footer {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ===== หน้า Catalog ===== */
+
+.book-list {
+  margin-top: var(--gap);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--gap);
+}
+
+.book-card {
+  border: 1px solid var(--color-text);
+  padding: 8px;
+  border-radius: 8px;
+  background-color: var(--color-card);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.book-card h3,
+.book-card p {
+  margin: 0;
+}
+
+.book-card button {
+  margin-top: auto;
+}
+
+/* ===== หน้ารายละเอียดหนังสือ ===== */
+
+.book-detail .book-cover {
+  max-width: 320px;
+}
+
+.book-detail {
+  display: grid;
+  gap: var(--gap);
+  margin-top: var(--gap);
+}
+
+@media (min-width: 700px) {
+  .book-detail {
+    grid-template-columns: 320px 1fr;
+  }
+}
+
+.book-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.book-info h2,
+.book-info p {
+  margin: 0;
+}
+
+.book-info dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+}
+
+.book-info dt {
+  color: var(--color-text-muted);
+}
+
+.book-info dd {
+  margin: 0;
+}
+
+.buy-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.buy-row .form-input {
+  width: 72px;
+}
+
+/* ===== หน้าตะกร้าสินค้า ===== */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.cart-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  margin-top: 12px;
+}
+
+.cart-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-item .book-cover {
+  width: 56px;
+}
+
+.cart-table .form-input {
+  width: 72px;
+}
+
+.cart-table caption {
+  padding: 12px;
+  text-align: left;
+  color: var(--color-text-muted);
+}
+
+.cart-table th,
+.cart-table td {
+  text-align: left;
+  padding: 12px;
+  border: 1px solid var(--color-card);
+}
+
+.cart-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-table .net {
+  color: var(--color-accent);
+  font-width: 700px;
+}
