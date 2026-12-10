@@ -1,0 +1,82 @@
+const cartBody = document.querySelector('#cart-body');
+const subtotalCell = document.querySelector('#subtotal');
+const discountCell = document.querySelector('#discount');
+const netCell = document.querySelector('#net');
+const emptyBox = document.querySelector('#cart-empty');
+const tableWrap  = document.querySelector('#table-wrap');
+const cartActions = document.querySelector('#cart-actions');
+
+function createCartRow(item) {
+  const book = findBookById(allBooks, item.bookId);
+
+  if (!book) {
+    return null;
+  }
+
+  const row = el('tr');
+  row.dataset.bookId = book.id;
+  const detailUrl = `book.html?id=${book.id}`;
+
+  //1.ปก - ชื่อ
+  const productCell = el('td');
+  const productBox = el('div', 'cart-item');
+  const cover = el('img', 'book-cover');
+  cover.src = `https://placehold.co/200x280?text=Book+${book.id}`;
+  cover.alt = `ปกหนังสือ ${book.title}`;
+  const title = el('a', null, book.title);
+  title.href = detailUrl;
+  productBox.append(cover, title);
+  productCell.append(productBox);
+
+  //2.ราคาต่อเล่ม
+  const unitCell = el('td', 'num', formatBaht(book.price));
+
+  const qtyCell = el('td');
+  const qtyInput = el('input', 'form-input');
+  qtyInput.type = 'number';
+  qtyInput.min = '1';
+  qtyInput.value = item.qty;
+  qtyInput.setAttribute('aria-label', `จำนวน ${book.title}`);
+  qtyCell.appendChild(qtyInput);
+
+  const lineCell = el('td', 'num', formatBaht(calcLineTotal(book.price, item.qty)));
+
+  const removeCell = el('td');
+  const removeButton = el('button', null, 'ลบ');
+  removeButton.type = 'button';
+  removeButton.setAttribute('aria-label', `ลบ ${book.title} ออกจากตะกร้า`);
+  removeCell.appendChild(removeButton);
+
+  row.append(productCell, unitCell, qtyCell, lineCell, removeCell);
+  return row;
+}
+
+function renderTotals(totals) {
+  subtotalCell.textContent = formatBaht(totals.subtotal);
+  if (totals.discount !== 0) {
+    discountCell.textContent = `-${formatBaht(totals.discount)}`;
+  } else {
+    discountCell.textContent = '0 บาท';
+  }
+  netCell.textContent = formatBaht(totals.net);
+}
+
+function renderCart() {
+  const isEmpty = cart.length === 0;
+
+  tableWrap.hidden = isEmpty;
+  cartActions.hidden = isEmpty;
+  emptyBox.hidden = !isEmpty;
+  
+  if(isEmpty){
+    cartBody.replaceChildren();
+    return null;
+  }
+
+  const totals = calcCartTotals(cart, allBooks);
+  const rows = cart.map(createCartRow).filter((row) => row !== null);
+  cartBody.replaceChildren(...rows);
+  renderTotals(totals);
+}
+
+renderCart();
