@@ -71,7 +71,7 @@ cartBody.addEventListener('click', (event) => { // ปุ่มลบ
   }
   const row = button.closest('tr');
   const bookId = Number(row.dataset.bookId);
-  cart = removeFromCart(cart, bookId);
+  setCart(removeFromCart(cart, bookId));
   renderCart();
 });
 
@@ -82,7 +82,7 @@ cartBody.addEventListener('change', (event) => { // เปลี่ยนจำ�
   }
   const row = input.closest('tr');
   const bookId = Number(row.dataset.bookId);
-  cart = setQty(cart, bookId, Number(input.value));
+  setCart(setQty(cart, bookId, Number(input.value)));
   renderCart();
 });
 

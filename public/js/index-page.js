@@ -6,7 +6,7 @@ bookListEl.addEventListener('click', (event) => {
     return;
   }
   const bookId = Number(button.dataset.bookId);
-  cart = addToCart(cart, bookId, 1);
+  setCart(addToCart(cart, bookId, 1));
 });
 
 // สร้าง element พร้อมชื่อ class และข้อความ (ใช้ textContent เสมอ)
