@@ -1,5 +1,13 @@
 // ===== หน้า Catalog: วาดการ์ดหนังสือจากข้อมูล =====
 const bookListEl = document.querySelector('.book-list');
+bookListEl.addEventListener('click', (event) => {
+  const button = event.target.closest('.shop-item-button');
+  if(!button){
+    return;
+  }
+  const bookId = Number(button.dataset.bookId);
+  cart = addToCart(cart, bookId, 1);
+});
 
 // สร้าง element พร้อมชื่อ class และข้อความ (ใช้ textContent เสมอ)
 

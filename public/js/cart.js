@@ -1,8 +1,4 @@
-const cart = [
-  { bookId: 1, qty: 1 },
-  { bookId: 2, qty: 2 },
-  { bookId: 4, qty: 1 },
-];
+let cart = [];
 
 function calcCartTotals(cart, books) {
   if (!Array.isArray(cart)) {
@@ -35,4 +31,15 @@ function addToCart(cart, bookId, qty) {
   return cart.map((item) =>
     item.bookId === bookId ? { ...item, qty: item.qty + qty } : item
   );
+}
+
+function removeFromCart(cart, bookId) {
+  return cart.filter((item) => item.bookId !== bookId);
+}
+
+function setQty(cart, bookId, newQty) {
+  if(!Number.isInteger(newQty) || newQty < 1){
+    return cart;
+  }
+  return cart.map((item) => item.bookId === bookId ? {...item, qty: newQty} : item);
 }

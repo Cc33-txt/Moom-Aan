@@ -24,27 +24,26 @@
 
   <main class="container">
     <a href="index.html">← กลับไปรายการหนังสือ</a>
-    <article class="book-detail">
-      <img class="book-cover" src="https://placehold.co/200x280?text=Book+1" alt="ปกหนังสือ สอนเขียนโปรแกรมเบื้องต้น">
-      <div class="book-info">
-        <h2>สอนเขียนโปรแกรมเบื้องต้น</h2>
+    <article class="book-detail" id="book-detail">
+      <img class="book-cover" id="book-cover" src="https://placehold.co/200x280?text=Book+1"
+        alt="ปกหนังสือ สอนเขียนโปรแกรมเบื้องต้น">
+      <div class="book-info" id="book-info">
+        <h2 id="book-title">สอนเขียนโปรแกรมเบื้องต้น</h2>
         <dl>
           <dt>ผู้แต่ง</dt>
-          <dd>สมชาย ใจดี</dd>
-          <dt>สำนักพิมพ์</dt>
-          <dd>ptt</dd>
+          <dd id="book-author">สมชาย ใจดี</dd>
           <dt>หมวดหมู่</dt>
-          <dd>คอมพิวเตอร์</dd>
+          <dd id="book-category">คอมพิวเตอร์</dd>
           <dt>จำนวนหน้า</dt>
           <dd>322 หน้า</dd>
         </dl>
-        <p><s>ราคาปกติ: 350 บาท</s></p>
-        <p class="book-price">ราคา: 300 บาท</p>
+        <p id="book-list-price"><s>ราคาปกติ: 350 บาท</s></p>
+        <p class="book-price" id="book-price">ราคา: 300 บาท</p>
         <p>หนังสือเล่มนี้กล่าวถึงพื้นฐานในการเขียนโปรแกรมโดยใช้ภาษาไพทอนและโครงสร้างทางภาษา</p>
         <div class="buy-row">
           <label for="quantity">จำนวน</label>
-          <input type="number" id="quantity" min="1" value="1" class="form-input">
-          <button type="button">ใส่ตะกร้า</button>
+          <input type="number" id="qty-input" min="1" value="1" class="form-input">
+          <button type="button" id="add-to-cart-btn">ใส่ตะกร้า</button>
         </div>
       </div>
     </article>
@@ -55,6 +54,11 @@
       <p>&copy; 2026 Moom-Aan</p>
     </div>
   </footer>
+  <script src="js/dom.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/book-page.js"></script>
 </body>
 
 </html>

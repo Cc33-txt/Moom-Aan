@@ -3,7 +3,7 @@ const subtotalCell = document.querySelector('#subtotal');
 const discountCell = document.querySelector('#discount');
 const netCell = document.querySelector('#net');
 const emptyBox = document.querySelector('#cart-empty');
-const tableWrap  = document.querySelector('#table-wrap');
+const tableWrap = document.querySelector('#table-wrap');
 const cartActions = document.querySelector('#cart-actions');
 
 function createCartRow(item) {
@@ -31,6 +31,7 @@ function createCartRow(item) {
   //2.ราคาต่อเล่ม
   const unitCell = el('td', 'num', formatBaht(book.price));
 
+  //3.จำนวนเล่ม
   const qtyCell = el('td');
   const qtyInput = el('input', 'form-input');
   qtyInput.type = 'number';
@@ -39,8 +40,10 @@ function createCartRow(item) {
   qtyInput.setAttribute('aria-label', `จำนวน ${book.title}`);
   qtyCell.appendChild(qtyInput);
 
+  //4.ราคารวม (ราคา * จำนวน)
   const lineCell = el('td', 'num', formatBaht(calcLineTotal(book.price, item.qty)));
 
+  //5.ลบออกจากตะกร้า
   const removeCell = el('td');
   const removeButton = el('button', null, 'ลบ');
   removeButton.type = 'button';
@@ -61,16 +64,38 @@ function renderTotals(totals) {
   netCell.textContent = formatBaht(totals.net);
 }
 
+cartBody.addEventListener('click', (event) => { // ปุ่มลบ
+  const button = event.target.closest('button');
+  if (!button) {
+    return;
+  }
+  const row = button.closest('tr');
+  const bookId = Number(row.dataset.bookId);
+  cart = removeFromCart(cart, bookId);
+  renderCart();
+});
+
+cartBody.addEventListener('change', (event) => { // เปลี่ยนจำนวน
+  const input = event.target.closest('input');
+  if (!input) {
+    return;
+  }
+  const row = input.closest('tr');
+  const bookId = Number(row.dataset.bookId);
+  cart = setQty(cart, bookId, Number(input.value));
+  renderCart();
+});
+
 function renderCart() {
   const isEmpty = cart.length === 0;
 
   tableWrap.hidden = isEmpty;
   cartActions.hidden = isEmpty;
   emptyBox.hidden = !isEmpty;
-  
-  if(isEmpty){
+
+  if (isEmpty) {
     cartBody.replaceChildren();
-    return null;
+    return;
   }
 
   const totals = calcCartTotals(cart, allBooks);
