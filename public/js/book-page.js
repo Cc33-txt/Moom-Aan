@@ -12,6 +12,8 @@ if (!book) {
     document.querySelector('#book-title').textContent = book.title;
     document.querySelector('#book-author').textContent = book.author;
     document.querySelector('#book-category').textContent = book.category;
+    document.querySelector('#book-pages').textContent = formatpages(book.pages);
+    document.querySelector('#book-description').textContent = book.description;
     document.querySelector('#book-price').textContent = formatBaht(book.price);
 
     const coverEl = document.querySelector('#book-cover');
@@ -23,9 +25,9 @@ if (!book) {
     const listPriceEl = document.querySelector('#book-list-price');
     if (listPriceEl) {
         if (book.listPrice > book.price) {
-            listPriceEl.textContent = formatBaht(book.listPrice);
+            document.querySelector('#book-list-price').textContent = `ราคาปกติ: ${formatBaht(book.listPrice)}`;
         } else {
-            listPriceEl.textContent = '-';
+            document.querySelector('#list-price-line').hidden = true;
         }
     }
 
@@ -33,7 +35,7 @@ if (!book) {
     const qtyInput = document.querySelector('#qty-input');
 
     addButton.addEventListener('click', () => {
-        cart = addToCart(cart, book.id, Number(qtyInput.value));
-        console.log('ตะกร้าปัจจุบัน', cart);
+        const qty = Number(qtyInput.value);
+        setCart(addToCart(cart, book.id, qty));
     });
 }

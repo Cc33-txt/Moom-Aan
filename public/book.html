@@ -31,17 +31,17 @@
         <h2 id="book-title">สอนเขียนโปรแกรมเบื้องต้น</h2>
         <dl>
           <dt>ผู้แต่ง</dt>
-          <dd id="book-author">สมชาย ใจดี</dd>
+          <dd id="book-author"></dd>
           <dt>หมวดหมู่</dt>
-          <dd id="book-category">คอมพิวเตอร์</dd>
+          <dd id="book-category"></dd>
           <dt>จำนวนหน้า</dt>
-          <dd>322 หน้า</dd>
+          <dd class="book-pages" id="book-pages"></dd>
         </dl>
-        <p id="book-list-price"><s>ราคาปกติ: 350 บาท</s></p>
-        <p class="book-price" id="book-price">ราคา: 300 บาท</p>
-        <p>หนังสือเล่มนี้กล่าวถึงพื้นฐานในการเขียนโปรแกรมโดยใช้ภาษาไพทอนและโครงสร้างทางภาษา</p>
+        <p class="book-list-price" id="list-price-line"><s id="book-list-price"></s></p>
+        <p class="book-price" id="book-price">ราคา: </p>
+        <p class="book-description" id="book-description"></p>
         <div class="buy-row">
-          <label for="quantity">จำนวน</label>
+          <label for="qty-input">จำนวน</label>
           <input type="number" id="qty-input" min="1" value="1" class="form-input">
           <button type="button" id="add-to-cart-btn">ใส่ตะกร้า</button>
         </div>

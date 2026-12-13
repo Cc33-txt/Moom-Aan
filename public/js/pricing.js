@@ -41,3 +41,7 @@ function addShipping(subtotal) { //รวมค่าส่ง
   const withFee = subtotal + SHIPPING_FEE;
   return withFee;
 }
+
+function formatpages(pages) { // ... หน้า เช่น 322 หน้า
+  return `${pages.toLocaleString('th-TH')} หน้า`;
+}
