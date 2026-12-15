@@ -45,3 +45,5 @@ function addShipping(subtotal) { //รวมค่าส่ง
 function formatPages(pages) { // ... หน้า เช่น 322 หน้า
   return `${pages.toLocaleString('th-TH')} หน้า`;
 }
+
+module.exports = { calcLineTotal, calcDiscount, calcNetTotal, calcSubtotal };
