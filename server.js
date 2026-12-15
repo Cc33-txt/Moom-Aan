@@ -2,11 +2,13 @@ const express = require('express');
 const path = require('path');
 const { connectDB } = require('./server/db');
 const Book = require('./server/models/Book');
+const ordersRouter = require('./server/routes/orders');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
+// ตั้งค่า middleware ครั้งเดียว ก่อนลงทะเบียนเส้นทาง
+app.use(express.json({ limit: '10kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/api/health', (req, res) => {
@@ -22,6 +24,8 @@ app.get('/api/books', async (req, res) => {
     res.status(500).json({ error: 'ดึงข้อมูลหนังสือไม่สำเร็จ' });
   }
 });
+
+app.use('/api/orders', ordersRouter);
 
 async function start() {
   await connectDB();
