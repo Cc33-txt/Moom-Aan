@@ -12,7 +12,7 @@ if (!book) {
     document.querySelector('#book-title').textContent = book.title;
     document.querySelector('#book-author').textContent = book.author;
     document.querySelector('#book-category').textContent = book.category;
-    document.querySelector('#book-pages').textContent = formatpages(book.pages);
+    document.querySelector('#book-pages').textContent = formatPages(book.pages);
     document.querySelector('#book-description').textContent = book.description;
     document.querySelector('#book-price').textContent = formatBaht(book.price);
 
