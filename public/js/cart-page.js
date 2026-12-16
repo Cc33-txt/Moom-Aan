@@ -105,3 +105,31 @@ function renderCart() {
 }
 
 renderCart();
+
+const checkoutBtn = document.querySelector('#checkout-btn');
+const checkoutMessage = document.querySelector('#checkout-message');
+
+checkoutBtn.addEventListener('click', async () => {
+  checkoutBtn.disabled = true;
+  checkoutMessage.textContent = 'กำลังสั่งซื้อ...';
+  try {
+    const payload = { items: cart.map((item) => ({ bookId: item.bookId, qty: item.qty })) };
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      checkoutMessage.textContent = data.error;
+      return;
+    }
+    setCart([]);
+    renderCart();
+    checkoutMessage.textContent = `สั่งซื้อสำเร็จ ยอดสุทธิ ${formatBaht(data.net)} เลขที่ ${data.orderId}`;
+  } catch (err) {
+    checkoutMessage.textContent = 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง';
+  } finally {
+    checkoutBtn.disabled = false;
+  }
+});
