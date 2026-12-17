@@ -21,4 +21,4 @@ check('รวมต่อเล่ม200 * 0', calcLineTotal(200, 0), 0);
 check('จำนวนเป็นข้อความ "2" → 0', calcLineTotal(200, '2'), 0);
 check('ส่วนลดของ 800 พอดี', calcDiscount(800), 80);
 check('จุลภาคหลักพัน', formatBaht(1350), '1,350 บาท');
-checkEqual('ค้น ใจดี', ids(searchBooks(allBooks, 'ใจดี')), [1, 4])
+checkEqual('ค้น ใจดี', ids(searchBooks(books, 'ใจดี')), [1, 4])
