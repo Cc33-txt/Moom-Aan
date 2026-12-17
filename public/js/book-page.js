@@ -2,7 +2,7 @@ loadBooks().then((books) => {
 
     const params = new URLSearchParams(window.location.search);
     const bookId = Number(params.get('id'));
-    const book = findBookById(allBooks, bookId);
+    const book = findBookById(books, bookId);
 
     const detailContainer = document.querySelector('#book-detail');
     if (!book) {
