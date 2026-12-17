@@ -5,9 +5,13 @@ const netCell = document.querySelector('#net');
 const emptyBox = document.querySelector('#cart-empty');
 const tableWrap = document.querySelector('#table-wrap');
 const cartActions = document.querySelector('#cart-actions');
+const checkoutBtn = document.querySelector('#checkout-btn');
+const checkoutMessage = document.querySelector('#checkout-message');
+
+let books = [];
 
 function createCartRow(item) {
-  const book = findBookById(allBooks, item.bookId);
+  const book = findBookById(books, item.bookId);
 
   if (!book) {
     return null;
@@ -98,16 +102,11 @@ function renderCart() {
     return;
   }
 
-  const totals = calcCartTotals(cart, allBooks);
+  const totals = calcCartTotals(cart, books);
   const rows = cart.map(createCartRow).filter((row) => row !== null);
   cartBody.replaceChildren(...rows);
   renderTotals(totals);
 }
-
-renderCart();
-
-const checkoutBtn = document.querySelector('#checkout-btn');
-const checkoutMessage = document.querySelector('#checkout-message');
 
 checkoutBtn.addEventListener('click', async () => {
   checkoutBtn.disabled = true;
@@ -133,3 +132,14 @@ checkoutBtn.addEventListener('click', async () => {
     checkoutBtn.disabled = false;
   }
 });
+
+loadBooks()
+  .then((data) => {
+    books = data;
+    setCart(cart.filter((item) => findBookById(books, item.bookId) !== undefined));
+    renderCart();
+  })
+  .catch((err) => {
+    tableWrap.hidden = true;
+    checkoutMessage.textContent = err.message;
+  });

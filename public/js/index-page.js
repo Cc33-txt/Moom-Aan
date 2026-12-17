@@ -2,7 +2,7 @@
 const bookListEl = document.querySelector('.book-list');
 bookListEl.addEventListener('click', (event) => {
   const button = event.target.closest('.shop-item-button');
-  if(!button){
+  if (!button) {
     return;
   }
   const bookId = Number(button.dataset.bookId);
@@ -56,4 +56,8 @@ function renderCatalog(books) {
   bookListEl.replaceChildren(...books.map(createBookCard));
 }
 
-renderCatalog(allBooks);
+loadBooks()
+  .then((books) => renderCatalog(books))
+  .catch((err) => {
+    bookListEl.textContent = err.message;
+  });

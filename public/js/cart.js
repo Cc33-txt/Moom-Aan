@@ -51,7 +51,7 @@ function sanitizeCart(items) {
   }
   return items.filter((item) =>
     item !== null &&
-    findBookById(allBooks, item.bookId) !== undefined &&
+    Number.isInteger(item.bookId) &&
     Number.isInteger(item.qty) &&
     item.qty >= 1
   );
