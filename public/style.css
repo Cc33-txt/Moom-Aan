@@ -289,3 +289,29 @@ footer {
   color: var(--color-accent);
   font-width: 700px;
 }
+
+.auth-box form {
+  display: grid;
+  gap: 12px;
+  max-width: 360px;
+  margin-bottom: 32px;
+}
+
+.auth-box label {
+  display: grid;
+  gap: 4px;
+}
+
+.order-list {
+  display: grid;
+  gap: var(--gap);
+  margin-top: var(--gap);
+}
+
+.order-card {
+  background-color: var(--color-card);
+  border-radius: 8px;
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+}

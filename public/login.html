@@ -26,22 +26,40 @@
   </header>
 
   <main class="container">
-    
-    
+    <section class="auth-box">
+      <h2>เข้าสู่ระบบ</h2>
+      <form id="login-form">
+        <label>อีเมล <input class="form-input" name="email" type="email" required></label>
+        <label>รหัสผ่าน <input class="form-input" name="password" type="password" required></label>
+        <button type="submit">เข้าสู่ระบบ</button>
+      </form>
+
+      <h2>สมัครสมาชิก</h2>
+      <form id="register-form">
+        <label>ชื่อ <input class="form-input" name="name" required maxlength="60"></label>
+        <label>อีเมล <input class="form-input" name="email" type="email" required></label>
+        <label>รหัสผ่าน (อย่างน้อย 8 ตัว) <input class="form-input" name="password" type="password" minlength="8"
+            required></label>
+        <button type="submit">สมัครสมาชิก</button>
+      </form>
+
+      <p id="auth-message" role="status"></p>
+    </section>
   </main>
-  <footer>
-    <div class="container">
-      <p>ติดต่อเรา: LINE @bookstore-demo</p>
-      <p>&copy; 2026 Moom-Aan</p>
-    </div>
-  </footer>
+  <script src="js/account.js"></script>
+  <script src="js/login-page.js"></script>
   <script src="js/api.js"></script>
   <script src="js/dom.js"></script>
   <script src="js/pricing.js"></script>
   <script src="js/catalog.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/book-page.js"></script>
-  <script src="js/account.js"></script>
+  <footer>
+    <div class="container">
+      <p>ติดต่อเรา: LINE @bookstore-demo</p>
+      <p>&copy; 2026 Moom-Aan</p>
+    </div>
+  </footer>
 </body>
 
 </html>

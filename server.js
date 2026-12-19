@@ -1,14 +1,19 @@
 const express = require('express');
 const path = require('path');
+const cookieParser = require('cookie-parser');
 const { connectDB } = require('./server/db');
 const Book = require('./server/models/Book');
+const authRouter = require('./server/routes/auth');
 const ordersRouter = require('./server/routes/orders');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// ตั้งค่า middleware ครั้งเดียว ก่อนลงทะเบียนเส้นทาง
+// Render อยู่หลัง proxy จึงต้องเชื่อ x-forwarded-proto เพื่อรู้ว่าเป็น HTTPS
+app.set('trust proxy', 1);
+
 app.use(express.json({ limit: '10kb' }));
+app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/api/health', (req, res) => {
@@ -25,9 +30,13 @@ app.get('/api/books', async (req, res) => {
   }
 });
 
+app.use('/api/auth', authRouter);
 app.use('/api/orders', ordersRouter);
 
 async function start() {
+  if (!process.env.JWT_SECRET) {
+    throw new Error('ยังไม่ได้ตั้งค่า JWT_SECRET ใน Environment');
+  }
   await connectDB();
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 }

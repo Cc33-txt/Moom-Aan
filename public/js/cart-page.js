@@ -133,13 +133,19 @@ checkoutBtn.addEventListener('click', async () => {
   }
 });
 
-loadBooks()
-  .then((data) => {
-    books = data;
-    setCart(cart.filter((item) => findBookById(books, item.bookId) !== undefined));
-    renderCart();
-  })
-  .catch((err) => {
-    tableWrap.hidden = true;
-    checkoutMessage.textContent = err.message;
-  });
+if (res.status === 401) {
+  checkoutMessage.textContent = 'กรุณาเข้าสู่ระบบก่อนสั่งซื้อ ';
+  const loginLink = el('a', null, 'เข้าสู่ระบบ');
+  loginLink.href = 'login.html?next=cart.html';
+  checkoutMessage.appendChild(loginLink);
+  return;
+}
+
+loadBooks().then((data) => {
+  books = data;
+  setCart(cart.filter((item) => findBookById(books, item.bookId) !== undefined));
+  renderCart();
+}).catch((err) => {
+  tableWrap.hidden = true;
+  checkoutMessage.textContent = err.message;
+});

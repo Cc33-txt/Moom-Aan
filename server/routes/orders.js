@@ -1,11 +1,12 @@
 const express = require('express');
 const Book = require('../models/Book');
 const Order = require('../models/Order');
+const { requireAuth } = require('../auth');
 const { normalizeItems, priceOrder } = require('../order-rules');
 
 const router = express.Router();
 
-router.post('/', async (req, res) => {
+router.post('/', requireAuth, async (req, res) => {
   try {
     const normalized = normalizeItems(req.body && req.body.items);
     if (normalized.error) {
@@ -22,6 +23,7 @@ router.post('/', async (req, res) => {
     }
 
     const order = await Order.create({
+      userId: req.userId,
       lines: priced.lines,
       subtotal: priced.subtotal,
       discount: priced.discount,
@@ -38,6 +40,19 @@ router.post('/', async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'บันทึกคำสั่งซื้อไม่สำเร็จ' });
+  }
+});
+
+router.get('/mine', requireAuth, async (req, res) => {
+  try {
+    const orders = await Order.find({ userId: req.userId })
+      .sort({ createdAt: -1 })
+      .select('lines subtotal discount net createdAt')
+      .lean();
+    res.json(orders);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'ดึงประวัติการสั่งซื้อไม่สำเร็จ' });
   }
 });
 
