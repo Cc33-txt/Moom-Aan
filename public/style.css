@@ -308,6 +308,10 @@ section.auth-box {
   gap: 4px;
 }
 
+p#auth-message {
+  color: #ff3737;
+}
+
 .order-list {
   display: grid;
   gap: var(--gap);

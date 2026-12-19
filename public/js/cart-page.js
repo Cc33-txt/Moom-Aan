@@ -131,15 +131,16 @@ checkoutBtn.addEventListener('click', async () => {
   } finally {
     checkoutBtn.disabled = false;
   }
-});
 
-if (res.status === 401) {
+  if (res.status === 401) {
   checkoutMessage.textContent = 'กรุณาเข้าสู่ระบบก่อนสั่งซื้อ ';
   const loginLink = el('a', null, 'เข้าสู่ระบบ');
   loginLink.href = 'login.html?next=cart.html';
   checkoutMessage.appendChild(loginLink);
   return;
+  
 }
+});
 
 loadBooks().then((data) => {
   books = data;
