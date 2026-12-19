@@ -290,6 +290,10 @@ footer {
   font-width: 700px;
 }
 
+.auth-box {
+  align-items: center;
+}
+
 .auth-box form {
   display: grid;
   gap: 12px;
