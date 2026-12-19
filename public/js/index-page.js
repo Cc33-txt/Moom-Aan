@@ -52,12 +52,52 @@ function createBookCard(book) {
   return card;
 }
 
-function renderCatalog(books) {
-  bookListEl.replaceChildren(...books.map(createBookCard));
+const searchInput = document.querySelector('#site-search');
+const categoryBar = document.querySelector('#categories');
+const noResults = document.querySelector('#no-results');
+
+let allBooksData = [];
+let activeCategory = ALL_CATEGORIES;
+let keyword = '';
+
+function visibleBooks() {
+  return searchBooks(filterByCategory(allBooksData, activeCategory), keyword);
 }
 
-loadBooks()
-  .then((books) => renderCatalog(books))
-  .catch((err) => {
-    bookListEl.textContent = err.message;
-  });
+function renderCatalog() {
+  const books = visibleBooks();
+  bookListEl.replaceChildren(...books.map(createBookCard));
+  noResults.hidden = books.length > 0;
+}
+
+function renderCategoryBar() {
+  const names = [ALL_CATEGORIES, ...getCategories(allBooksData)];
+  categoryBar.replaceChildren(...names.map((name) => {
+    const button = el('button', 'category-button', name);
+    button.type = 'button';
+    button.dataset.category = name;
+    button.setAttribute('aria-pressed', String(name === activeCategory));
+    return button;
+  }));
+}
+
+categoryBar.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (!button) {
+    return;
+  }
+  activeCategory = button.dataset.category;
+  renderCategoryBar();
+  renderCatalog();
+});
+
+searchInput.addEventListener('input', () => {
+  keyword = searchInput.value;
+  renderCatalog();
+});
+
+loadBooks().then((books) => {
+  allBooksData = books;
+  renderCategoryBar();
+  renderCatalog();
+}).catch((err) => { bookListEl.textContent = err.message; });

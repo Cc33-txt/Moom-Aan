@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="th">
-  
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moom-Aan</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="data:,">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moom-Aan</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
 </head>
 
 <body>
@@ -16,7 +16,9 @@
       <nav>
         <ul>
           <li><a href="index.html" aria-current="page">หน้าแรก</a></li>
-          <li><a href="#">หมวดหมู่</a></li>
+          <li><a href="index.html#categories">หมวดหมู่</a></li>
+          <li><a href="orders.html">ประวัติการสั่งซื้อ</a></li>
+          <li><a href="login.html" id="account-link">เข้าสู่ระบบ</a></li>
           <li><a href="cart.html">ตะกร้า</a></li>
         </ul>
       </nav>
@@ -28,6 +30,8 @@
       <h2>รายการหนังสือ</h2>
       <label for="site-search">ค้นหาหนังสือ</label>
       <input type="search" id="site-search" class="form-input" placeholder="ค้นหา">
+      <nav id="categories" class="category-bar" aria-label="หมวดหมู่"></nav>
+      <p id="no-results" hidden>ไม่พบหนังสือที่ตรงกับการค้นหา</p>
       <div class="book-list">
 
       </div>
@@ -45,6 +49,7 @@
   <script src="js/catalog.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/index-page.js"></script>
+  <script src="js/account.js"></script>
 </body>
 
 </html>
