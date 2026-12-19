@@ -291,7 +291,9 @@ footer {
 }
 
 .auth-box {
-  align-items: center;
+  max-width: 420px;
+  width: 100%;
+  margin: 40px auto; 
 }
 
 .auth-box form {
