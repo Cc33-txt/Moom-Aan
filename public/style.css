@@ -309,7 +309,7 @@ section.auth-box {
 }
 
 p#auth-message {
-  color: #ff3737;
+  color: var(--color-accent);
 }
 
 .order-list {

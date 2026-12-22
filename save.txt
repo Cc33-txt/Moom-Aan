@@ -1,0 +1,3 @@
+mongodb+srv://vhuawei54219_db_user:37199026k@cluster0.f3zpxhi.mongodb.net/moom-aan?retryWrites=true&w=majority
+
+$env:MONGODB_URI = "mongodb+srv://vhuawei54219_db_user:37199026k@cluster0.f3zpxhi.mongodb.net/moom-aan?retryWrites=true&w=majority"
