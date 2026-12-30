@@ -100,7 +100,6 @@ function onCartChanged() {
 }
 
 function becomeGuest() {
-  // ตะกร้านี้เคยเป็นของสมาชิก แต่ตอนนี้ไม่ได้ล็อกอินแล้ว (ออกจากระบบหรือเซสชันหมดอายุ) เคลียร์ทิ้ง
   if (readStorage(CART_OWNER_KEY) !== null) {
     applyCartLocally([]);
     writeStorage(CART_OWNER_KEY, null);
@@ -138,19 +137,16 @@ async function initCartSync() {
   const owner = readStorage(CART_OWNER_KEY);
 
   if (owner === userId) {
-    // ตะกร้าในเครื่องเป็นของคนนี้อยู่แล้ว: มีการเปลี่ยนที่ยังไม่ได้ส่ง เครื่องชนะ ไม่งั้นเซิร์ฟเวอร์ชนะ
     if (!isCartDirty()) {
       applyCartLocally(serverItems);
     }
   } else if (owner === null) {
-    // ตะกร้าที่หยิบไว้ตอนยังไม่ล็อกอิน: รวมเข้ากับของเซิร์ฟเวอร์ แล้วส่งผลรวมกลับขึ้นไปถ้าต่างจากเดิม
     const merged = mergeCarts(serverItems, cart);
     applyCartLocally(merged);
     if (JSON.stringify(merged) !== JSON.stringify(serverItems)) {
       markCartDirty();
     }
   } else {
-    // ตะกร้าที่ค้างในเครื่องเป็นของคนอื่น (ใช้เครื่องร่วมกัน): ไม่ให้เห็น ใช้ของเซิร์ฟเวอร์ล้วน ๆ
     applyCartLocally(serverItems);
     clearCartDirty();
   }
@@ -158,11 +154,10 @@ async function initCartSync() {
   writeStorage(CART_OWNER_KEY, userId);
   syncState = 'member';
   if (isCartDirty()) {
-    pushCart(); // ไม่ต้องรอ ผู้ใช้เห็นตะกร้าได้เลย
+    pushCart();
   }
 }
 
-// หน้าที่ต้องวาดตะกร้า (cart-page.js) รอตัวนี้ก่อน ตัวนี้ไม่มีวัน reject
 const cartReady = initCartSync().catch((error) => {
   console.error('ซิงก์ตะกร้าไม่สำเร็จ ใช้ตะกร้าในเครื่องต่อไป', error);
   syncState = 'offline';
