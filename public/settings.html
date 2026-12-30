@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บัญชีของฉัน | Moom-Aan</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1><a href="index.html">Moom-Aan</a></h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">หน้าแรก</a></li>
+          <li><a href="index.html#categories">หมวดหมู่</a></li>
+          <li><a href="orders.html">ประวัติการสั่งซื้อ</a></li>
+          <li><a href="settings.html" aria-current="page">บัญชีของฉัน</a></li>
+          <li><a href="login.html" id="account-link">เข้าสู่ระบบ</a></li>
+          <li><a href="cart.html">ตะกร้า</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="settings-box">
+      <h2>บัญชีของฉัน</h2>
+      <p id="settings-message" role="status"></p>
+      <div id="settings-content" class="settings-content" hidden>
+        <p>ชื่อ: <strong id="profile-name"></strong></p>
+        <p>อีเมล: <strong id="profile-email"></strong></p>
+
+        <h3>ความปลอดภัย</h3>
+        <p>ถ้าลืมออกจากระบบบนเครื่องอื่น หรือสงสัยว่ามีคนอื่นเข้าบัญชีของคุณ ให้ออกจากระบบทุกอุปกรณ์
+          ทุกเครื่อง (รวมเครื่องนี้) จะต้องเข้าสู่ระบบใหม่</p>
+        <button type="button" id="logout-all-btn" class="danger-button">ออกจากระบบทุกอุปกรณ์</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>ติดต่อเรา: LINE @bookstore-demo</p>
+      <p>&copy; 2026 Moom-Aan</p>
+    </div>
+  </footer>
+  <script src="js/dom.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/settings-page.js"></script>
+</body>
+
+</html>

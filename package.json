@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node test/pricing-sync.test.js",
+    "test": "node test/pricing-sync.test.js && node test/order-rules.test.js && node test/auth-sessions.test.js && node test/cart-api.test.js",
     "seed": "node server/seed.js"
   },
   "keywords": [],

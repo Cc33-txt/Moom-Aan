@@ -143,9 +143,14 @@ checkoutBtn.addEventListener('click', async () => {
   }
 });
 
-loadBooks().then((data) => {
+// รอทั้งหนังสือและการซิงก์ตะกร้ากับเซิร์ฟเวอร์ (cart-sync.js) ให้เสร็จก่อนวาดตะกร้าครั้งแรก
+Promise.all([loadBooks(), cartReady]).then(([data]) => {
   books = data;
-  setCart(cart.filter((item) => findBookById(books, item.bookId) !== undefined));
+  const validCart = cart.filter((item) => findBookById(books, item.bookId) !== undefined);
+  if (validCart.length !== cart.length) {
+    // เปลี่ยนเฉพาะเมื่อมีรายการที่ไม่มีในร้าน จะได้ไม่ส่งตะกร้าขึ้นเซิร์ฟเวอร์ทุกครั้งที่เปิดหน้า
+    setCart(validCart);
+  }
   renderCart();
 }).catch((err) => {
   tableWrap.hidden = true;

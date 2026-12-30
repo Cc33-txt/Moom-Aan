@@ -5,6 +5,7 @@ const { connectDB } = require('./server/db');
 const Book = require('./server/models/Book');
 const authRouter = require('./server/routes/auth');
 const ordersRouter = require('./server/routes/orders');
+const cartRouter = require('./server/routes/cart');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -32,6 +33,7 @@ app.get('/api/books', async (req, res) => {
 
 app.use('/api/auth', authRouter);
 app.use('/api/orders', ordersRouter);
+app.use('/api/cart', cartRouter);
 
 async function start() {
   if (!process.env.JWT_SECRET) {

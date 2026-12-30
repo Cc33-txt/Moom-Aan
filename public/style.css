@@ -6,6 +6,8 @@
   --color-text: #efe9da;
   --color-text-muted: #aea997;
   --color-accent: #3fd1c4;
+  /*สีเตือน: ปุ่มและข้อความที่ต้องระวัง*/
+  --color-danger: #ff3737;
   /*ขอบซ้าย-ขวาของ .container และระยะบน-ล่างของ main*/
   --page-padding: 24px;
   /*ระยะระหว่างของที่เรียงกัน: เมนู การ์ด ช่องค้นหากับรายการ*/
@@ -107,7 +109,8 @@ nav ul {
   list-style: none;
   padding: 0;
   margin: 0;
-  gap: var(--gap);
+  gap: 8px var(--gap); /*แถวละ 8px | คอลัมน์ละ var(--gap)*/
+  flex-wrap: wrap; /*เมนูยาวเกินจอให้ขึ้นบรรทัดใหม่ ไม่ล้นหน้า*/
   display: flex;
 }
 
@@ -324,4 +327,36 @@ p#auth-message {
   padding: 16px;
   display: grid;
   gap: 8px;
+}
+
+/* ===== หน้าบัญชีของฉัน ===== */
+
+.settings-box {
+  max-width: 520px;
+  margin: 40px auto;
+  display: grid;
+  gap: var(--gap);
+}
+
+.settings-box h2,
+.settings-box h3,
+.settings-box p {
+  margin: 0;
+}
+
+.settings-content {
+  display: grid;
+  gap: 12px;
+}
+
+/*ตัวอักษรสีเข้มบนพื้นแดง เพื่อให้อ่านชัด (ตัวขาวบน #ff3737 คอนทราสต์ไม่ถึงเกณฑ์)*/
+.danger-button {
+  justify-self: start;
+  background-color: var(--color-danger);
+  color: var(--color-bg);
+}
+
+.danger-button:hover {
+  background-color: var(--color-danger);
+  filter: brightness(1.15);
 }

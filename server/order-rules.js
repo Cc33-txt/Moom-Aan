@@ -4,8 +4,12 @@ const MAX_LINES = 50;
 const MAX_QTY = 100;
 
 // ตรวจรูปแบบของรายการที่ลูกค้าส่งมา อ่านเฉพาะ bookId กับ qty ฟิลด์อื่นถูกทิ้ง
-function normalizeItems(input) {
-  if (!Array.isArray(input) || input.length === 0) {
+// allowEmpty: true ใช้กับการบันทึกตะกร้า (ล้างตะกร้าได้) ส่วนการสั่งซื้อห้ามว่าง
+function normalizeItems(input, { allowEmpty = false } = {}) {
+  if (!Array.isArray(input)) {
+    return { error: allowEmpty ? 'รูปแบบรายการไม่ถูกต้อง' : 'ตะกร้าว่าง' };
+  }
+  if (input.length === 0 && !allowEmpty) {
     return { error: 'ตะกร้าว่าง' };
   }
   if (input.length > MAX_LINES) {

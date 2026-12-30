@@ -46,7 +46,7 @@ router.post('/register', async (req, res) => {
     }
     const passwordHash = await bcrypt.hash(input.password, 10);
     const user = await User.create({ email: input.email, name: input.name, passwordHash });
-    setSessionCookie(req, res, user._id);
+    setSessionCookie(req, res, user);
     res.status(201).json({ id: user._id, name: user.name, email: user.email });
   } catch (err) {
     if (err.code === 11000) {
@@ -67,7 +67,7 @@ router.post('/login', loginLimiter, async (req, res) => {
     if (!user || !ok) {
       return res.status(401).json({ error: 'อีเมลหรือรหัสผ่านไม่ถูกต้อง' });
     }
-    setSessionCookie(req, res, user._id);
+    setSessionCookie(req, res, user);
     res.json({ id: user._id, name: user.name, email: user.email });
   } catch (err) {
     console.error(err);
@@ -80,18 +80,22 @@ router.post('/logout', (req, res) => {
   res.json({ ok: true });
 });
 
-router.get('/me', requireAuth, async (req, res) => {
+// ออกจากระบบทุกอุปกรณ์: เพิ่มเลขรุ่น บัตรทุกใบที่ออกไปแล้ว (รวมเครื่องนี้) จะใช้ไม่ได้ทันที
+router.post('/logout-all', requireAuth, async (req, res) => {
   try {
-    const user = await User.findById(req.userId).select('name email').lean();
-    if (!user) {
-      clearSessionCookie(res);
-      return res.status(401).json({ error: 'ไม่พบผู้ใช้' });
-    }
-    res.json({ id: user._id, name: user.name, email: user.email });
+    await User.updateOne({ _id: req.userId }, { $inc: { tokenVersion: 1 } });
+    clearSessionCookie(res);
+    res.json({ ok: true });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: 'ดึงข้อมูลผู้ใช้ไม่สำเร็จ' });
+    res.status(500).json({ error: 'ออกจากระบบทุกอุปกรณ์ไม่สำเร็จ' });
   }
+});
+
+// requireAuth โหลดผู้ใช้มาให้แล้ว (req.user) จึงไม่ต้องค้นฐานข้อมูลซ้ำ
+router.get('/me', requireAuth, (req, res) => {
+  const { _id, name, email } = req.user;
+  res.json({ id: _id, name, email });
 });
 
 module.exports = router;

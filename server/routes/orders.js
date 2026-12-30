@@ -1,6 +1,7 @@
 const express = require('express');
 const Book = require('../models/Book');
 const Order = require('../models/Order');
+const Cart = require('../models/Cart');
 const { requireAuth } = require('../auth');
 const { normalizeItems, priceOrder } = require('../order-rules');
 
@@ -29,6 +30,14 @@ router.post('/', requireAuth, async (req, res) => {
       discount: priced.discount,
       net: priced.net,
     });
+
+    // สั่งซื้อสำเร็จแล้ว ล้างตะกร้าที่เก็บไว้ในเซิร์ฟเวอร์ด้วย ไม่งั้นของเดิมจะกลับมาเมื่อเปิดเครื่องอื่น
+    // (ล้างไม่สำเร็จก็ไม่เป็นไร เพราะออเดอร์บันทึกสำเร็จไปแล้ว)
+    try {
+      await Cart.deleteOne({ userId: req.userId });
+    } catch (err) {
+      console.error('ล้างตะกร้าฝั่งเซิร์ฟเวอร์ไม่สำเร็จ', err);
+    }
 
     res.status(201).json({
       orderId: order._id,

@@ -64,3 +64,47 @@ checkEqual(
     { bookId: 2, qty: 1 },
   ]
 );
+
+
+// ===== mergeCarts: รวมตะกร้าตอนยังไม่ล็อกอิน เข้ากับตะกร้าในเซิร์ฟเวอร์ =====
+checkEqual(
+  'mergeCarts: คนละเล่ม ต่อท้ายกันตามลำดับ',
+  mergeCarts([{ bookId: 1, qty: 2 }], [{ bookId: 2, qty: 1 }]),
+  [
+    { bookId: 1, qty: 2 },
+    { bookId: 2, qty: 1 },
+  ]
+);
+
+checkEqual(
+  'mergeCarts: เล่มเดียวกัน บวกจำนวนกัน',
+  mergeCarts([{ bookId: 1, qty: 2 }], [{ bookId: 1, qty: 3 }]),
+  [{ bookId: 1, qty: 5 }]
+);
+
+checkEqual(
+  'mergeCarts: บวกแล้วเกิน 100 ต้องตัดที่ 100',
+  mergeCarts([{ bookId: 1, qty: 60 }], [{ bookId: 1, qty: 60 }]),
+  [{ bookId: 1, qty: 100 }]
+);
+
+checkEqual('mergeCarts: ใบแรกว่าง ได้ใบที่สอง', mergeCarts([], [{ bookId: 2, qty: 1 }]), [{ bookId: 2, qty: 1 }]);
+checkEqual('mergeCarts: ใบที่สองว่าง ได้ใบแรก', mergeCarts([{ bookId: 2, qty: 1 }], []), [{ bookId: 2, qty: 1 }]);
+checkEqual('mergeCarts: ว่างทั้งสองใบ ได้ว่าง', mergeCarts([], []), []);
+
+checkEqual(
+  "mergeCarts: ข้อมูลเสีย (null, qty 0, bookId เป็น '2') ถูกทิ้ง",
+  mergeCarts([null, { bookId: 1, qty: 0 }], [{ bookId: '2', qty: 1 }, { bookId: 3, qty: 1 }]),
+  [{ bookId: 3, qty: 1 }]
+);
+
+checkEqual('mergeCarts: ไม่ใช่อาร์เรย์ ถือว่าว่าง', mergeCarts(undefined, [{ bookId: 1, qty: 1 }]), [{ bookId: 1, qty: 1 }]);
+
+const mergeFirst = [{ bookId: 1, qty: 2 }];
+const mergeSecond = [{ bookId: 1, qty: 3 }];
+mergeCarts(mergeFirst, mergeSecond);
+checkEqual(
+  'mergeCarts: Pure Function ตะกร้าต้นฉบับทั้งสองใบต้องไม่เปลี่ยนแปลง',
+  [mergeFirst, mergeSecond],
+  [[{ bookId: 1, qty: 2 }], [{ bookId: 1, qty: 3 }]]
+);
